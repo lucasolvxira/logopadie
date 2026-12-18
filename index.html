@@ -71,7 +71,8 @@ footer a{color:#cfe4ea}
     </button>
   </div>
 
-  <a class="btn" id="yes" href="#" data-accept>Ja, Praxis-Paket hinzufügen für 27,00&nbsp;€</a>
+  <!-- HOTMART - Sales Funnel Widget -->
+  <div id="hotmart-sales-funnel" style="margin-top:18px"></div>
   <p class="once"><b>Einmalige Zahlung.</b> Kein Abonnement. Das Praxis-Paket erhalten Sie als PDF zum Ausdrucken, zusammen mit Ihrem Atlas.</p>
 
   <section class="box" aria-labelledby="inhalt">
@@ -94,8 +95,7 @@ footer a{color:#cfe4ea}
     </div>
   </section>
 
-  <a class="btn" data-accept href="#">Ja, Praxis-Paket hinzufügen für 27,00&nbsp;€</a>
-  <a class="no" id="decline" href="#">Nein danke, ich verzichte auf das Praxis-Paket</a>
+  <a class="btn" href="#hotmart-sales-funnel">Zum Angebot</a>
   <p class="fine">Planungs- und Beobachtungshilfe. Ersetzt keine Diagnostik und keine individuelle Therapieplanung. Die Vorlagen sind zum Anpassen.</p>
 </div>
 </main>
@@ -109,17 +109,6 @@ footer a{color:#cfe4ea}
 </footer>
 
 <script>
-// Cole aqui os links da Hotmart do upsell quando existirem.
-//   accept  = link do botão "Sim" do upsell (Hotmart)
-//   decline = link "Não, obrigado" do upsell (Hotmart), que leva ao produto principal
-const UPSELL = {
-  accept: "",
-  decline: ""
-};
-document.querySelectorAll("[data-accept]").forEach(a => { if (UPSELL.accept) a.href = UPSELL.accept; });
-const no = document.getElementById("decline");
-if (UPSELL.decline) no.href = UPSELL.decline;
-
 // Vídeo: começa mudo e em loop; ao tocar, reinicia com som.
 const box = document.getElementById("player"), v = document.getElementById("vsl"), tap = document.getElementById("tap");
 v.play().catch(() => {});
@@ -130,5 +119,7 @@ tap.addEventListener("click", () => {
 });
 v.addEventListener("click", () => { if (!box.classList.contains("on")) tap.click(); });
 </script>
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')</script>
 </body>
 </html>
